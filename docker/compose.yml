@@ -130,4 +130,4 @@ networks:
     driver: bridge
 
   caddy-public:
-    external: true
+    driver: bridge
