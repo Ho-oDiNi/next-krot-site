@@ -28,10 +28,9 @@ services:
       - public-images:/app/storage/public-images
 
     networks:
-      krot-internal:
+      krot-network:
         aliases:
           - krot-web
-      krot-egress:
 
     logging:
       driver: json-file
@@ -54,13 +53,13 @@ services:
       POSTGRES_PASSWORD: ${PG_PASSWORD:-postgres}
 
     ports:
-      - "${PG_HOST_OUT:-127.0.0.1}:${PG_PORT_OUT:-6543}:5432"
+      - "127.0.0.1:${PG_PORT_OUT:-6543}:5432"
 
     volumes:
       - postgres-data:/var/lib/postgresql
 
     networks:
-      - krot-internal
+      - krot-network
 
     healthcheck:
       test:
@@ -105,8 +104,7 @@ services:
         condition: service_started
 
     networks:
-      - krot-internal
-      - caddy-public
+      - krot-network
 
     logging:
       driver: json-file
@@ -123,11 +121,5 @@ volumes:
   public-images:
 
 networks:
-  krot-internal:
-    internal: true
-
-  krot-egress:
-    driver: bridge
-
-  caddy-public:
+  krot-network:
     driver: bridge
